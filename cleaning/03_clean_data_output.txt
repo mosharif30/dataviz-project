@@ -1,0 +1,439 @@
+
+====================================================================================================
+hlth_cd_apr  ·  v1 = data/raw/hlth_cd_apr_2026-12-11.sdmx.csv.gz (read-only)
+====================================================================================================
+v1: 806,904 rows x 12 columns (+ raw_line)
+
+--- Checklist item 1 · Structure (check only) ---
+One row per observation: key ['freq', 'mortalit', 'sex', 'icd10', 'unit', 'geo', 'TIME_PERIOD'] unique? True
+Columns with one single value (kept, not used): ['DATAFLOW', 'LAST UPDATE', 'freq', 'CONF_STATUS']
+
+====================================================================================================
+hlth_cd_apr  ·  STEP 1 · Type and format (item 2) + measuring conventions (item 3)  ·  v1 -> v2
+====================================================================================================
+TIME_PERIOD: text -> integer (2011-2023), 806,904 cells
+OBS_VALUE: text -> float, 560,936 cells with a value; 245,968 empty cells -> NaN (not removed yet)
+OBS_VALUE_raw: the original text, kept next to the number
+Genuine zeros: 137,792 in v1 text, 137,792 in v2 numbers -> SAME
+Item 3 · decimal commas in OBS_VALUE: 0 (all decimals use a point)
+Item 3 · units present: ['NR', 'RT']
+Item 3 · LAST UPDATE values: ['17/03/26 23:00:00']; pattern dd/mm/yy hh:mm:ss: True (kept as text)
+Saved v2: data/clean/hlth_cd_apr_v2_typed.csv.gz  (806,904 rows)
+
+[step 1] BEFORE: 10 random rows of the input (seed=1); the constant columns DATAFLOW, LAST UPDATE, freq, CONF_STATUS are not shown
+ raw_line mortalit sex       icd10 unit       geo TIME_PERIOD OBS_VALUE OBS_FLAG
+   591612      TRT   F J12_J15-J18   NR        MT        2016         5         
+   756152      TRT   T   DRUG_POIS   NR        LI        2018                  m
+   144938     PRVT   M     J20-J22   NR        DE        2013                  m
+   368921    TOTAL   M        A491   NR        FI        2023         0         
+    77903     PRVT   F Q00-Q01_Q05   RT      EU28        2016      0.08         
+   138115     PRVT   M     I60-I69   RT      EU28        2012     14.27         
+   655824      TRT   M         C43   RT        FI        2018                  m
+    19264     PRVT   F         B06   RT        SE        2013         0         
+    95164     PRVT   M         A37   RT        TR        2018         0         
+    52589     PRVT   F     J09-J11   NR EU27_2020        2015       537         
+
+[step 1] AFTER: the same rows in the output (10 kept, 0 removed)
+ raw_line mortalit sex       icd10 unit       geo  TIME_PERIOD OBS_VALUE_raw  OBS_VALUE OBS_FLAG
+   591612      TRT   F J12_J15-J18   NR        MT         2016             5       5.00         
+   756152      TRT   T   DRUG_POIS   NR        LI         2018                      NaN        m
+   144938     PRVT   M     J20-J22   NR        DE         2013                      NaN        m
+   368921    TOTAL   M        A491   NR        FI         2023             0       0.00         
+    77903     PRVT   F Q00-Q01_Q05   RT      EU28         2016          0.08       0.08         
+   138115     PRVT   M     I60-I69   RT      EU28         2012         14.27      14.27         
+   655824      TRT   M         C43   RT        FI         2018                      NaN        m
+    19264     PRVT   F         B06   RT        SE         2013             0       0.00         
+    95164     PRVT   M         A37   RT        TR         2018             0       0.00         
+    52589     PRVT   F     J09-J11   NR EU27_2020         2015           537     537.00         
+
+====================================================================================================
+hlth_cd_apr  ·  STEP 2 · NULL values (item 4)  ·  v2 -> v3
+====================================================================================================
+Rows with an empty OBS_VALUE: 245,968  by flag: {'m': 245968}
+Empty rows by year: {2011: 19152, 2012: 19152, 2013: 19152, 2014: 19152, 2015: 19152, 2016: 19152, 2017: 19152, 2018: 18830, 2019: 18292, 2020: 18292, 2021: 18292, 2022: 18830, 2023: 19368}
+Rows flagged m that DO have a value: 0
+For comparison, the v1 TSV of the same download (hlth_cd_apr_2026-12-11.tsv.gz): ': m' cells = 245,968 (= the empty rows above), bare ':' cells = 64,278. Bare ':' cells have no row in SDMX-CSV: nothing to drop, they are absent.
+Removed 245,968 rows: 806,904 -> 560,936
+Saved v3: data/clean/hlth_cd_apr_v3_no_missing.csv.gz
+
+[step 2] BEFORE: 10 random rows of the input (seed=2); the constant columns DATAFLOW, LAST UPDATE, freq, CONF_STATUS are not shown
+ raw_line mortalit sex           icd10 unit geo  TIME_PERIOD OBS_VALUE_raw  OBS_VALUE OBS_FLAG
+   446940    TOTAL   M Y60-Y69_Y83-Y84   RT  BG         2023          0.06       0.06         
+   453280    TOTAL   T             A37   NR  RS         2022             0       0.00         
+   210415     PRVT   T             C53   RT  LU         2011          0.56       0.56         
+   270138    TOTAL   F A15-A19_B90_J65   NR  IT         2017            30      30.00         
+    36222     PRVT   F        C910-911   NR  NO         2016                      NaN        m
+   312949    TOTAL   F         G40-G41   RT  LT         2022          1.51       1.51         
+   483108    TOTAL   T             C73   RT  NL         2015          0.24       0.24         
+   545940      TRT   F       A403_A413   RT  FR         2017                      NaN        m
+   642802      TRT   M         ALC_OTH   RT  BG         2013                      NaN        m
+   292314    TOTAL   F             C15   NR  NO         2020            39      39.00         
+
+[step 2] AFTER: the same rows in the output (7 kept, 3 removed)
+ raw_line mortalit sex           icd10 unit geo  TIME_PERIOD OBS_VALUE_raw  OBS_VALUE OBS_FLAG
+   446940    TOTAL   M Y60-Y69_Y83-Y84   RT  BG         2023          0.06       0.06         
+   453280    TOTAL   T             A37   NR  RS         2022             0       0.00         
+   210415     PRVT   T             C53   RT  LU         2011          0.56       0.56         
+   270138    TOTAL   F A15-A19_B90_J65   NR  IT         2017            30      30.00         
+   312949    TOTAL   F         G40-G41   RT  LT         2022          1.51       1.51         
+   483108    TOTAL   T             C73   RT  NL         2015          0.24       0.24         
+   292314    TOTAL   F             C15   NR  NO         2020            39      39.00         
+Removed (raw_line): [36222, 545940, 642802]
+
+[step 2] AFTER: 10 random rows of the output (seed=2)
+ raw_line mortalit sex     icd10 unit geo  TIME_PERIOD OBS_VALUE_raw  OBS_VALUE OBS_FLAG
+   761046      TRT   T   G40-G41   RT  DK         2016           1.5       1.50         
+   288871    TOTAL   F   B15-B19   RT  EL         2015          0.17       0.17         
+   798005      TRT   T     TOTAL   RT  LI         2011         67.87      67.87         
+   667490      TRT   M   E00-E07   NR  NO         2012             1       1.00         
+   790213      TRT   T   N26-N27   NR  LU         2013             0       0.00         
+   220771     PRVT   T G000-G001   NR  CY         2016             0       0.00         
+   465754    TOTAL   T       B01   RT  UK         2011          0.02       0.02         
+   763844      TRT   T   I20-I25   RT  ES         2015         11.42      11.42         
+   326760    TOTAL   F   J45-J47   RT  LU         2020             0       0.00         
+   804966      TRT   T   Y40-Y59   RT  PL         2023           0.1       0.10         
+
+[step 2] ... and the same rows BEFORE this step
+ raw_line mortalit sex     icd10 unit geo  TIME_PERIOD OBS_VALUE_raw  OBS_VALUE OBS_FLAG
+   761046      TRT   T   G40-G41   RT  DK         2016           1.5       1.50         
+   288871    TOTAL   F   B15-B19   RT  EL         2015          0.17       0.17         
+   798005      TRT   T     TOTAL   RT  LI         2011         67.87      67.87         
+   667490      TRT   M   E00-E07   NR  NO         2012             1       1.00         
+   790213      TRT   T   N26-N27   NR  LU         2013             0       0.00         
+   220771     PRVT   T G000-G001   NR  CY         2016             0       0.00         
+   465754    TOTAL   T       B01   RT  UK         2011          0.02       0.02         
+   763844      TRT   T   I20-I25   RT  ES         2015         11.42      11.42         
+   326760    TOTAL   F   J45-J47   RT  LU         2020             0       0.00         
+   804966      TRT   T   Y40-Y59   RT  PL         2023           0.1       0.10         
+
+====================================================================================================
+hlth_cd_apr  ·  STEP 3 · Scope, fit for the question (M5.07) + multiple values (item 5)  ·  v3 -> v4
+====================================================================================================
+geo          keep AT..SK (27 values): -132,878 rows -> 428,058   removed values: ['CH', 'EU27_2020', 'EU28', 'GE', 'IS', 'LI', 'MD', 'NO', 'RS', 'TR', 'UK']
+TIME_PERIOD  keep [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]: -0 rows -> 428,058   removed values: []
+unit         keep ['RT']: -214,029 rows -> 214,029   removed values: ['NR']
+icd10        keep ['TOTAL']: -210,870 rows -> 3,159   removed 97 values
+sex          keep ['F', 'M', 'T']: -0 rows -> 3,159   removed values: []
+mortalit     keep ['TRT', 'PRVT', 'TOTAL']: -0 rows -> 3,159   removed values: []
+
+--- Item 5 · Multiple values in one cell (check only) ---
+Cells containing , ; or | : {'mortalit': 0, 'sex': 0, 'icd10': 0, 'unit': 0, 'geo': 0, 'OBS_FLAG': 0, 'OBS_VALUE_raw': 0}
+OBS_FLAG values: [''] (one flag at most per cell)
+
+--- Coverage after the scope filter: combinations with no value (gaps to mark on charts, not filled) ---
+Expected combinations: 3,159; present: 3,159; missing: 0
+
+[step 3] BEFORE: 10 random rows of the input (seed=3); the constant columns DATAFLOW, LAST UPDATE, freq, CONF_STATUS are not shown
+ raw_line mortalit sex      icd10 unit  geo  TIME_PERIOD OBS_VALUE_raw  OBS_VALUE OBS_FLAG
+   443223    TOTAL   M    X66-X84   RT   AT         2012         19.58      19.58         
+   690156      TRT   M    K35-K38   NR   AT         2013             0       0.00         
+   414659    TOTAL   M    J20-J22   RT   PT         2023          0.64       0.64         
+   261605     PRVT   T          V   RT   UK         2014           2.4       2.40         
+   726391      TRT   T    A46_L03   RT   SE         2012          0.09       0.09         
+   286607    TOTAL   F        B05   NR EU28         2012             6       6.00         
+   128197     PRVT   M    D50-D53   RT   PL         2022          0.04       0.04         
+   515889    TOTAL   T MENING_OTH   NR   TR         2019            26      26.00         
+   471926    TOTAL   T        C15   RT   FR         2019          3.78       3.78         
+   702937      TRT   M          O   RT   PT         2013             0       0.00         
+
+[step 3] AFTER: the same rows in the output (0 kept, 10 removed)
+Removed (raw_line): [443223, 690156, 414659, 261605, 726391, 286607, 128197, 515889, 471926, 702937]
+
+[step 3] AFTER: 10 random rows of the output (seed=3)
+ raw_line mortalit sex icd10 unit geo  TIME_PERIOD OBS_VALUE_raw  OBS_VALUE OBS_FLAG
+   529155    TOTAL   T TOTAL   RT  PT         2023        200.19     200.19         
+   170534     PRVT   M TOTAL   RT  RO         2013         485.8     485.80         
+   618476      TRT   F TOTAL   RT  BG         2023        131.89     131.89         
+   797923      TRT   T TOTAL   RT  FI         2021         69.77      69.77         
+   260023     PRVT   T TOTAL   RT  HU         2017        327.76     327.76         
+   439162    TOTAL   M TOTAL   RT  BG         2021        946.65     946.65         
+   260228     PRVT   T TOTAL   RT  SI         2012        203.29     203.29         
+   439257    TOTAL   M TOTAL   RT  ES         2012        290.89     290.89         
+   349591    TOTAL   F TOTAL   RT  EL         2015         140.2     140.20         
+   708525      TRT   M TOTAL   RT  SK         2016        217.69     217.69         
+
+[step 3] ... and the same rows BEFORE this step
+ raw_line mortalit sex icd10 unit geo  TIME_PERIOD OBS_VALUE_raw  OBS_VALUE OBS_FLAG
+   529155    TOTAL   T TOTAL   RT  PT         2023        200.19     200.19         
+   170534     PRVT   M TOTAL   RT  RO         2013         485.8     485.80         
+   618476      TRT   F TOTAL   RT  BG         2023        131.89     131.89         
+   797923      TRT   T TOTAL   RT  FI         2021         69.77      69.77         
+   260023     PRVT   T TOTAL   RT  HU         2017        327.76     327.76         
+   439162    TOTAL   M TOTAL   RT  BG         2021        946.65     946.65         
+   260228     PRVT   T TOTAL   RT  SI         2012        203.29     203.29         
+   439257    TOTAL   M TOTAL   RT  ES         2012        290.89     290.89         
+   349591    TOTAL   F TOTAL   RT  EL         2015         140.2     140.20         
+   708525      TRT   M TOTAL   RT  SK         2016        217.69     217.69         
+
+====================================================================================================
+hlth_cd_apr  ·  STEP 4 · Spelling and wording (item 6) + disambiguation (item 7)  ·  still v4
+====================================================================================================
+country_name added: 27 names for 27 codes, 0 unmatched (e.g. EL -> Greece)
+OBS_FLAG kept as a column; flags in scope: {'<none>': 3159}
+
+--- Item 7 · Disambiguation checks (no data changed) ---
+'TOTAL' in mortalit = preventable + treatable (avoidable mortality); 'TOTAL' in icd10 = all causes of the list.
+RT, in scope: |TOTAL - (PRVT + TRT)| over 1,053 cases: max 0.01, mean 0.002, cases > 0.05: 0
+NR (number of deaths), all of v3: 11,620 fractional values of 280,468; by mortalit: {'PRVT': 5810, 'TRT': 5810}
+icd10 causes with fractional NR values: ['A15-A19_B90_J65', 'C53', 'E10-E14', 'I10-I13_I15', 'I20-I25', 'I60-I69', 'I70_I739', 'I71', 'TOTAL']
+Cases with a fractional PRVT or TRT: 5,810; of these PRVT == TRT: 5,134; TOTAL == PRVT + TRT: 5,810
+Example from the inspection, SI 2019 I70_I739 sex T NR:
+ raw_line mortalit sex    icd10 unit geo  TIME_PERIOD OBS_VALUE_raw  OBS_VALUE OBS_FLAG
+   228495     PRVT   T I70_I739   NR  SI         2019          16.5       16.5         
+   497463    TOTAL   T I70_I739   NR  SI         2019            33       33.0         
+   766431      TRT   T I70_I739   NR  SI         2019          16.5       16.5         
+
+Saved v4: data/clean/hlth_cd_apr_v4_scoped.csv  (3,159 rows)
+
+[step 4] BEFORE: 10 random rows of the input (seed=4); the constant columns DATAFLOW, LAST UPDATE, freq, CONF_STATUS are not shown
+ raw_line mortalit sex icd10 unit geo  TIME_PERIOD OBS_VALUE_raw  OBS_VALUE OBS_FLAG
+   529156    TOTAL   T TOTAL   RT  RO         2011        563.26     563.26         
+   170335     PRVT   M TOTAL   RT  FR         2012        223.26     223.26         
+   798181      TRT   T TOTAL   RT  SK         2016        168.34     168.34         
+   708217      TRT   M TOTAL   RT  EL         2017        113.93     113.93         
+   529167    TOTAL   T TOTAL   RT  RO         2022        519.31     519.31         
+   797852      TRT   T TOTAL   RT  DK         2022         64.04      64.04         
+   259867     PRVT   T TOTAL   RT  CY         2012        112.69     112.69         
+   528877    TOTAL   T TOTAL   RT  DK         2015        242.02     242.02         
+    80918     PRVT   F TOTAL   RT  SI         2014         92.31      92.31         
+   528988    TOTAL   T TOTAL   RT  HU         2014        512.73     512.73         
+
+[step 4] AFTER: the same rows in the output (10 kept, 0 removed)
+ raw_line mortalit sex icd10 unit geo country_name  TIME_PERIOD OBS_VALUE_raw  OBS_VALUE OBS_FLAG
+   529156    TOTAL   T TOTAL   RT  RO      Romania         2011        563.26     563.26         
+   170335     PRVT   M TOTAL   RT  FR       France         2012        223.26     223.26         
+   798181      TRT   T TOTAL   RT  SK     Slovakia         2016        168.34     168.34         
+   708217      TRT   M TOTAL   RT  EL       Greece         2017        113.93     113.93         
+   529167    TOTAL   T TOTAL   RT  RO      Romania         2022        519.31     519.31         
+   797852      TRT   T TOTAL   RT  DK      Denmark         2022         64.04      64.04         
+   259867     PRVT   T TOTAL   RT  CY       Cyprus         2012        112.69     112.69         
+   528877    TOTAL   T TOTAL   RT  DK      Denmark         2015        242.02     242.02         
+    80918     PRVT   F TOTAL   RT  SI     Slovenia         2014         92.31      92.31         
+   528988    TOTAL   T TOTAL   RT  HU      Hungary         2014        512.73     512.73         
+
+====================================================================================================
+hlth_cd_apr  ·  STEP 5 · Duplicates (item 8, last)  ·  v4 -> final
+====================================================================================================
+Key ['geo', 'TIME_PERIOD', 'sex', 'mortalit']: rows sharing a key with another row: 0
+Rows identical in every column (raw_line excluded): 0
+Removed 0 true duplicates: 3,159 -> 3,159
+Saved final: data/clean/hlth_cd_apr_clean.csv
+
+--- Verification: final file re-read, and 3 rows followed back to their line in the v1 file ---
+Re-read: 3,159 rows; sum of OBS_VALUE 656316.0100 vs in memory 656316.0100
+final: SK Slovakia 2013 TOTAL F TOTAL RT = 266.9 
+   v1 line 349898: ESTAT:HLTH_CD_APR(1.0),17/03/26 23:00:00,A,TOTAL,F,TOTAL,RT,SK,2013,266.9,,
+final: RO Romania 2018 TRT T TOTAL RT = 210.63 
+   v1 line 798131: ESTAT:HLTH_CD_APR(1.0),17/03/26 23:00:00,A,TRT,T,TOTAL,RT,RO,2018,210.63,,
+final: IT Italy 2014 TOTAL M TOTAL RT = 244.21 
+   v1 line 439371: ESTAT:HLTH_CD_APR(1.0),17/03/26 23:00:00,A,TOTAL,M,TOTAL,RT,IT,2014,244.21,,
+
+====================================================================================================
+hlth_sha11_hf  ·  v1 = data/raw/hlth_sha11_hf_2026-12-11.sdmx.csv.gz (read-only)
+====================================================================================================
+v1: 109,276 rows x 10 columns (+ raw_line)
+
+--- Checklist item 1 · Structure (check only) ---
+One row per observation: key ['freq', 'unit', 'icha11_hf', 'geo', 'TIME_PERIOD'] unique? True
+Columns with one single value (kept, not used): ['DATAFLOW', 'LAST UPDATE', 'freq', 'CONF_STATUS']
+
+====================================================================================================
+hlth_sha11_hf  ·  STEP 1 · Type and format (item 2) + measuring conventions (item 3)  ·  v1 -> v2
+====================================================================================================
+TIME_PERIOD: text -> integer (1992-2025), 109,276 cells
+OBS_VALUE: text -> float, 109,276 cells with a value; 0 empty cells -> NaN (not removed yet)
+OBS_VALUE_raw: the original text, kept next to the number
+Genuine zeros: 22,905 in v1 text, 22,905 in v2 numbers -> SAME
+Item 3 · decimal commas in OBS_VALUE: 0 (all decimals use a point)
+Item 3 · units present: ['EUR_HAB', 'EUR_HAB_KP10', 'EUR_HAB_KP15', 'MEUR_KP10', 'MEUR_KP15', 'MIO_EUR', 'MIO_NAC', 'MIO_PPS', 'MNAC_KP10', 'MNAC_KP15', 'NAC_HAB', 'PC_CHE', 'PC_GDP', 'PPS_HAB']
+Item 3 · LAST UPDATE values: ['04/11/26 23:00:00']; pattern dd/mm/yy hh:mm:ss: True (kept as text)
+Saved v2: data/clean/hlth_sha11_hf_v2_typed.csv.gz  (109,276 rows)
+
+[step 1] BEFORE: 10 random rows of the input (seed=1); the constant columns DATAFLOW, LAST UPDATE, freq, CONF_STATUS are not shown
+ raw_line      unit icha11_hf  geo TIME_PERIOD  OBS_VALUE OBS_FLAG
+    86190    PC_CHE      HF11   FI        2009      61.96         
+    32149 MEUR_KP15     HF121   AT        1997   10492.79         
+     6285   EUR_HAB       HF3   SK        2017     196.82         
+    38890   MIO_EUR       HF1 EA19        2020 1038378.33         
+    27503 MEUR_KP10      HF21   PL        2018    1845.34         
+    86178    PC_CHE      HF11 EU28        2017      35.91         
+    79740   NAC_HAB     HF122   RO        2015       0.00         
+    98036    PC_GDP      HF21   NL        2013       0.64         
+    33899 MEUR_KP15      HF13   EE        2010       0.00         
+    52825   MIO_NAC       HF3   HU        2008  509627.91         
+
+[step 1] AFTER: the same rows in the output (10 kept, 0 removed)
+ raw_line      unit icha11_hf  geo  TIME_PERIOD OBS_VALUE_raw  OBS_VALUE OBS_FLAG
+    86190    PC_CHE      HF11   FI         2009         61.96      61.96         
+    32149 MEUR_KP15     HF121   AT         1997      10492.79   10492.79         
+     6285   EUR_HAB       HF3   SK         2017        196.82     196.82         
+    38890   MIO_EUR       HF1 EA19         2020    1038378.33 1038378.33         
+    27503 MEUR_KP10      HF21   PL         2018       1845.34    1845.34         
+    86178    PC_CHE      HF11 EU28         2017         35.91      35.91         
+    79740   NAC_HAB     HF122   RO         2015          0.00       0.00         
+    98036    PC_GDP      HF21   NL         2013          0.64       0.64         
+    33899 MEUR_KP15      HF13   EE         2010          0.00       0.00         
+    52825   MIO_NAC       HF3   HU         2008     509627.91  509627.91         
+
+====================================================================================================
+hlth_sha11_hf  ·  STEP 2 · NULL values (item 4)  ·  v2 -> v3
+====================================================================================================
+Rows with an empty OBS_VALUE: 0  by flag: {}
+Empty rows by year: {}
+Rows flagged m that DO have a value: 0
+For comparison, the v1 TSV of the same download (hlth_sha11_hf_2026-12-11.tsv.gz): ': m' cells = 0 (= the empty rows above), bare ':' cells = 140,386. Bare ':' cells have no row in SDMX-CSV: nothing to drop, they are absent.
+Removed 0 rows: 109,276 -> 109,276
+Saved v3: data/clean/hlth_sha11_hf_v3_no_missing.csv.gz
+
+[step 2] BEFORE: 10 random rows of the input (seed=2); the constant columns DATAFLOW, LAST UPDATE, freq, CONF_STATUS are not shown
+ raw_line         unit icha11_hf geo  TIME_PERIOD OBS_VALUE_raw  OBS_VALUE OBS_FLAG
+    27241    MEUR_KP10      HF21  EE         2023         13.88      13.88         
+    71644    MNAC_KP15     HF121  LU         2015       2176.64    2176.64        d
+    58414      MIO_PPS       HF2  FI         2011        623.87     623.87         
+    14044 EUR_HAB_KP10      HF31  EL         2020        517.96     517.96         
+    69439    MNAC_KP10    HF_UNK  HU         2021          0.00       0.00         
+    55678      MIO_PPS      HF11  ES         2004      46931.34   46931.34         
+    60989      MIO_PPS       HF3  SK         2012       1968.77    1968.77         
+    42040      MIO_EUR      HF13  LT         2023          0.00       0.00         
+    44426      MIO_EUR      HF23  NL         2013        865.00     865.00         
+    78255      NAC_HAB      HF11  BE         2023       1011.92    1011.92         
+
+[step 2] AFTER: the same rows in the output (10 kept, 0 removed)
+ raw_line         unit icha11_hf geo  TIME_PERIOD OBS_VALUE_raw  OBS_VALUE OBS_FLAG
+    27241    MEUR_KP10      HF21  EE         2023         13.88      13.88         
+    71644    MNAC_KP15     HF121  LU         2015       2176.64    2176.64        d
+    58414      MIO_PPS       HF2  FI         2011        623.87     623.87         
+    14044 EUR_HAB_KP10      HF31  EL         2020        517.96     517.96         
+    69439    MNAC_KP10    HF_UNK  HU         2021          0.00       0.00         
+    55678      MIO_PPS      HF11  ES         2004      46931.34   46931.34         
+    60989      MIO_PPS       HF3  SK         2012       1968.77    1968.77         
+    42040      MIO_EUR      HF13  LT         2023          0.00       0.00         
+    44426      MIO_EUR      HF23  NL         2013        865.00     865.00         
+    78255      NAC_HAB      HF11  BE         2023       1011.92    1011.92         
+
+====================================================================================================
+hlth_sha11_hf  ·  STEP 3 · Scope, fit for the question (M5.07) + multiple values (item 5)  ·  v3 -> v4
+====================================================================================================
+geo          keep AT..SK (27 values): -19,054 rows -> 90,222   removed values: ['BA', 'CH', 'EA19', 'EA20', 'EA21', 'EU15', 'EU27_2007', 'EU27_2020', 'EU28', 'GE', 'IS', 'LI', 'MD', 'ME', 'NO', 'RS', 'UK']
+TIME_PERIOD  keep [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]: -28,578 rows -> 61,644   removed 21 values
+unit         keep ['PPS_HAB']: -57,240 rows -> 4,404   removed values: ['EUR_HAB', 'EUR_HAB_KP10', 'EUR_HAB_KP15', 'MEUR_KP10', 'MEUR_KP15', 'MIO_EUR', 'MIO_NAC', 'MIO_PPS', 'MNAC_KP10', 'MNAC_KP15', 'NAC_HAB', 'PC_CHE', 'PC_GDP']
+icha11_hf    keep ['TOT_HF']: -4,067 rows -> 337   removed values: ['HF1', 'HF11', 'HF121', 'HF122', 'HF12_13', 'HF13', 'HF2', 'HF21', 'HF22', 'HF23', 'HF3', 'HF31', 'HF32', 'HF4', 'HF_UNK']
+
+--- Item 5 · Multiple values in one cell (check only) ---
+Cells containing , ; or | : {'unit': 0, 'icha11_hf': 0, 'geo': 0, 'OBS_FLAG': 0, 'OBS_VALUE_raw': 0}
+OBS_FLAG values: ['', 'b', 'p'] (one flag at most per cell)
+
+--- Coverage after the scope filter: combinations with no value (gaps to mark on charts, not filled) ---
+Expected combinations: 351; present: 337; missing: 14
+geo
+HR          [2011, 2012]
+IT                [2011]
+LV          [2011, 2012]
+MT    [2011, 2012, 2013]
+PL          [2011, 2012]
+SI    [2011, 2012, 2013]
+SK                [2011]
+
+[step 3] BEFORE: 10 random rows of the input (seed=3); the constant columns DATAFLOW, LAST UPDATE, freq, CONF_STATUS are not shown
+ raw_line         unit icha11_hf geo  TIME_PERIOD OBS_VALUE_raw  OBS_VALUE OBS_FLAG
+    58146      MIO_PPS       HF2  AT         2016       2143.17    2143.17         
+    29123    MEUR_KP10       HF3  MT         2015        309.71     309.71         
+    12237 EUR_HAB_KP10      HF21  PL         2022         51.07      51.07         
+    69626    MNAC_KP10    TOT_HF  CY         2015       1208.69    1208.69         
+    82553      NAC_HAB      HF23  CH         2011         67.45      67.45         
+   108403      PPS_HAB       HF4  PL         2024          0.00       0.00         
+    87507       PC_CHE     HF122  NL         2016         55.19      55.19         
+    15343 EUR_HAB_KP10    TOT_HF  LT         2016        813.42     813.42         
+    93523       PC_GDP       HF1  BG         2013          4.06       4.06         
+    30597    MEUR_KP10    TOT_HF  FR         2019     249283.83  249283.83         
+
+[step 3] AFTER: the same rows in the output (0 kept, 10 removed)
+Removed (raw_line): [58146, 29123, 12237, 69626, 82553, 108403, 87507, 15343, 93523, 30597]
+
+[step 3] AFTER: 10 random rows of the output (seed=3)
+ raw_line    unit icha11_hf geo  TIME_PERIOD OBS_VALUE_raw  OBS_VALUE OBS_FLAG
+   109258 PPS_HAB    TOT_HF  SK         2012       1567.06    1567.06         
+   108816 PPS_HAB    TOT_HF  DE         2020       4789.58    4789.58         
+   109263 PPS_HAB    TOT_HF  SK         2017       1390.73    1390.73         
+   108720 PPS_HAB    TOT_HF  BE         2013       3288.28    3288.28         
+   109172 PPS_HAB    TOT_HF  PL         2016       1379.55    1379.55         
+   109024 PPS_HAB    TOT_HF  IE         2020       3633.14    3633.14         
+   109213 PPS_HAB    TOT_HF  RO         2018       1157.60    1157.60         
+   108808 PPS_HAB    TOT_HF  DE         2012       3530.11    3530.11         
+   109119 PPS_HAB    TOT_HF  MT         2022       3391.42    3391.42         
+   109215 PPS_HAB    TOT_HF  RO         2020       1443.03    1443.03         
+
+[step 3] ... and the same rows BEFORE this step
+ raw_line    unit icha11_hf geo  TIME_PERIOD OBS_VALUE_raw  OBS_VALUE OBS_FLAG
+   109258 PPS_HAB    TOT_HF  SK         2012       1567.06    1567.06         
+   108816 PPS_HAB    TOT_HF  DE         2020       4789.58    4789.58         
+   109263 PPS_HAB    TOT_HF  SK         2017       1390.73    1390.73         
+   108720 PPS_HAB    TOT_HF  BE         2013       3288.28    3288.28         
+   109172 PPS_HAB    TOT_HF  PL         2016       1379.55    1379.55         
+   109024 PPS_HAB    TOT_HF  IE         2020       3633.14    3633.14         
+   109213 PPS_HAB    TOT_HF  RO         2018       1157.60    1157.60         
+   108808 PPS_HAB    TOT_HF  DE         2012       3530.11    3530.11         
+   109119 PPS_HAB    TOT_HF  MT         2022       3391.42    3391.42         
+   109215 PPS_HAB    TOT_HF  RO         2020       1443.03    1443.03         
+
+====================================================================================================
+hlth_sha11_hf  ·  STEP 4 · Spelling and wording (item 6) + disambiguation (item 7)  ·  still v4
+====================================================================================================
+country_name added: 27 names for 27 codes, 0 unmatched (e.g. EL -> Greece)
+OBS_FLAG kept as a column; flags in scope: {'<none>': 326, 'p': 8, 'b': 3}
+Flagged rows in scope (country: years):
+OBS_FLAG  geo
+b         FI                 [2015]
+          LU                 [2012]
+          NL                 [2021]
+p         FI     [2021, 2022, 2023]
+          MT     [2020, 2021, 2023]
+          PL           [2020, 2021]
+
+Saved v4: data/clean/hlth_sha11_hf_v4_scoped.csv  (337 rows)
+
+[step 4] BEFORE: 10 random rows of the input (seed=4); the constant columns DATAFLOW, LAST UPDATE, freq, CONF_STATUS are not shown
+ raw_line    unit icha11_hf geo  TIME_PERIOD OBS_VALUE_raw  OBS_VALUE OBS_FLAG
+   109077 PPS_HAB    TOT_HF  LT         2019       1898.88    1898.88         
+   108879 PPS_HAB    TOT_HF  EE         2013       1253.28    1253.28         
+   108953 PPS_HAB    TOT_HF  FI         2013       2886.25    2886.25         
+   108812 PPS_HAB    TOT_HF  DE         2016       3997.45    3997.45         
+   109019 PPS_HAB    TOT_HF  IE         2015       3152.54    3152.54         
+   109238 PPS_HAB    TOT_HF  SE         2016       3654.69    3654.69         
+   109137 PPS_HAB    TOT_HF  NL         2013       3613.21    3613.21         
+   109212 PPS_HAB    TOT_HF  RO         2017        995.86     995.86         
+   108729 PPS_HAB    TOT_HF  BE         2022       4358.33    4358.33         
+   109017 PPS_HAB    TOT_HF  IE         2013       3124.53    3124.53         
+
+[step 4] AFTER: the same rows in the output (10 kept, 0 removed)
+ raw_line    unit icha11_hf geo country_name  TIME_PERIOD OBS_VALUE_raw  OBS_VALUE OBS_FLAG
+   109077 PPS_HAB    TOT_HF  LT    Lithuania         2019       1898.88    1898.88         
+   108879 PPS_HAB    TOT_HF  EE      Estonia         2013       1253.28    1253.28         
+   108953 PPS_HAB    TOT_HF  FI      Finland         2013       2886.25    2886.25         
+   108812 PPS_HAB    TOT_HF  DE      Germany         2016       3997.45    3997.45         
+   109019 PPS_HAB    TOT_HF  IE      Ireland         2015       3152.54    3152.54         
+   109238 PPS_HAB    TOT_HF  SE       Sweden         2016       3654.69    3654.69         
+   109137 PPS_HAB    TOT_HF  NL  Netherlands         2013       3613.21    3613.21         
+   109212 PPS_HAB    TOT_HF  RO      Romania         2017        995.86     995.86         
+   108729 PPS_HAB    TOT_HF  BE      Belgium         2022       4358.33    4358.33         
+   109017 PPS_HAB    TOT_HF  IE      Ireland         2013       3124.53    3124.53         
+
+====================================================================================================
+hlth_sha11_hf  ·  STEP 5 · Duplicates (item 8, last)  ·  v4 -> final
+====================================================================================================
+Key ['geo', 'TIME_PERIOD']: rows sharing a key with another row: 0
+Rows identical in every column (raw_line excluded): 0
+Removed 0 true duplicates: 337 -> 337
+Saved final: data/clean/hlth_sha11_hf_clean.csv
+
+--- Verification: final file re-read, and 3 rows followed back to their line in the v1 file ---
+Re-read: 337 rows; sum of OBS_VALUE 867701.3900 vs in memory 867701.3900
+final: CZ Czechia 2012 PPS_HAB TOT_HF = 1699.66 
+   v1 line 108778: ESTAT:HLTH_SHA11_HF(1.0),04/11/26 23:00:00,A,PPS_HAB,TOT_HF,CZ,2012,1699.66,,
+final: EE Estonia 2019 PPS_HAB TOT_HF = 1740.0 
+   v1 line 108885: ESTAT:HLTH_SHA11_HF(1.0),04/11/26 23:00:00,A,PPS_HAB,TOT_HF,EE,2019,1740.00,,
+final: IT Italy 2020 PPS_HAB TOT_HF = 2619.73 
+   v1 line 109059: ESTAT:HLTH_SHA11_HF(1.0),04/11/26 23:00:00,A,PPS_HAB,TOT_HF,IT,2020,2619.73,,
+
+Summary: cleaning/03_clean_summary.json
+Done. data/raw/ was only read.
