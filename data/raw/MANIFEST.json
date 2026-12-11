@@ -1,0 +1,50 @@
+[
+  {
+    "dataset": "hlth_cd_apr",
+    "format": "TSV",
+    "file": "data/raw/hlth_cd_apr_2026-12-11.tsv.gz",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_cd_apr?format=TSV&compressed=true",
+    "downloaded_utc": "2026-12-11T16:35:26+00:00",
+    "bytes": 1024701,
+    "sha256": "18d23ac3a0198fc959d5b8a37fa1befc569be8ac31b6fc1e9cc29edcf71fa917",
+    "http_last_modified": null,
+    "http_content_type": "text/tab-separated-values",
+    "licence": "CC BY 4.0 (Eurostat copyright notice)"
+  },
+  {
+    "dataset": "hlth_cd_apr",
+    "format": "SDMX-CSV",
+    "file": "data/raw/hlth_cd_apr_2026-12-11.sdmx.csv.gz",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_cd_apr?format=SDMX-CSV&compressed=true",
+    "downloaded_utc": "2026-12-11T16:35:28+00:00",
+    "bytes": 3608444,
+    "sha256": "cbe460f13e85ee08ed4773dbde1313b6052e0914dcdf528cf21eefc270ce8cba",
+    "http_last_modified": null,
+    "http_content_type": "application/vnd.sdmx.data+csv;version=1.0.0",
+    "licence": "CC BY 4.0 (Eurostat copyright notice)"
+  },
+  {
+    "dataset": "hlth_sha11_hf",
+    "format": "TSV",
+    "file": "data/raw/hlth_sha11_hf_2026-12-11.tsv.gz",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_sha11_hf?format=TSV&compressed=true",
+    "downloaded_utc": "2026-12-11T16:35:29+00:00",
+    "bytes": 313378,
+    "sha256": "ef89d8e902e71242c2e7c80b2645d9abae4602568ddfd000227b1a06bd756023",
+    "http_last_modified": null,
+    "http_content_type": "text/tab-separated-values",
+    "licence": "CC BY 4.0 (Eurostat copyright notice)"
+  },
+  {
+    "dataset": "hlth_sha11_hf",
+    "format": "SDMX-CSV",
+    "file": "data/raw/hlth_sha11_hf_2026-12-11.sdmx.csv.gz",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_sha11_hf?format=SDMX-CSV&compressed=true",
+    "downloaded_utc": "2026-12-11T16:35:29+00:00",
+    "bytes": 731489,
+    "sha256": "54e0ff6ed99b0c906555d975a74efaed60b96ef9b6344006c3b9b9e5bbeca2ae",
+    "http_last_modified": null,
+    "http_content_type": "application/vnd.sdmx.data+csv;version=1.0.0",
+    "licence": "CC BY 4.0 (Eurostat copyright notice)"
+  }
+]

@@ -1,0 +1,381 @@
+
+====================================================================================================
+1. FILE INTEGRITY (raw files must be identical to the downloaded bytes)
+====================================================================================================
+hlth_cd_apr_2026-12-11.sdmx.csv.gz               3,608,444 bytes  sha256=cbe460f13e85ee08...  OK (matches manifest)
+hlth_cd_apr_2026-12-11.tsv.gz                    1,024,701 bytes  sha256=18d23ac3a0198fc9...  OK (matches manifest)
+hlth_sha11_hf_2026-12-11.sdmx.csv.gz               731,489 bytes  sha256=54e0ff6ed99b0c90...  OK (matches manifest)
+hlth_sha11_hf_2026-12-11.tsv.gz                    313,378 bytes  sha256=ef89d8e902e71242...  OK (matches manifest)
+
+====================================================================================================
+hlth_cd_apr  |  SDMX-CSV (long format)  |  hlth_cd_apr_2026-12-11.sdmx.csv.gz
+====================================================================================================
+
+--- 2. Schema ---
+Dimensions: 806,904 rows x 12 columns
+Columns: ['DATAFLOW', 'LAST UPDATE', 'freq', 'mortalit', 'sex', 'icd10', 'unit', 'geo', 'TIME_PERIOD', 'OBS_VALUE', 'OBS_FLAG', 'CONF_STATUS']
+All columns read as text (dtype=str) on purpose: nothing is converted at this stage.
+DATAFLOW values: ['ESTAT:HLTH_CD_APR(1.0)']
+LAST UPDATE values (as published by Eurostat): ['17/03/26 23:00:00']
+
+--- 3. Distinct values of each dimension (code: rows) ---
+
+[freq] 1 distinct
+A: 806,904
+
+[mortalit] 3 distinct
+PRVT: 268,968, TOTAL: 268,968, TRT: 268,968
+
+[sex] 3 distinct
+F: 268,968, M: 268,968, T: 268,968
+
+[icd10] 98 distinct
+A00-A09: 8,280, A15-A19_B90_J65: 8,280, A33: 8,280, A34: 8,280, A35-A36_A80: 8,280, A37: 8,280, A38: 8,280, A39: 8,280, A403_A413: 8,280, A46_L03: 8,280, A481: 8,280, A491: 8,280, A492: 8,280, A50-A60_A63-A64: 8,280, ACUTE_PANC: 8,280, ADR: 8,280, ALC_OTH: 8,280, ALC_POIS: 8,280, B01: 8,280, B05: 8,280, B06: 8,280, B15-B19: 8,280, B20-B24: 8,280, B50-B54: 8,280, C00-C14: 8,280, C15: 8,280, C16: 8,280, C18-C21: 8,280, C22: 8,280, C33_C34: 8,280, C43: 8,280, C45: 8,280, C50_FEM_ONL: 8,280, C53: 8,280, C54-C55: 8,280, C62: 8,280, C67: 8,280, C73: 8,280, C81: 8,280, C910-911: 8,280, D10-D36: 8,280, D50-D53: 8,280, DRUG_POIS: 8,280, E00-E07: 8,280, E10-E14: 8,280, G000-G001: 8,280, G03: 8,280, G40-G41: 8,280, I00-I09: 8,280, I10-I13_I15: 8,280, I20-I25: 8,280, I26_I80_I829: 8,280, I60-I69: 8,280, I70_I739: 8,280, I71: 8,280, INFLM_GENITUR: 8,280, J00-J06_J30-J39: 8,280, J09-J11: 8,280, J12_J15-J18: 8,280, J13-J14: 8,280, J20-J22: 8,280, J40-J44: 8,280, J45-J47: 8,280, J80: 8,280, J81: 8,280, J85_J86: 8,280, J90_J93-J94: 8,280, K25-K28: 8,280, K35-K38: 8,280, K40-K46: 8,280, K80-K81: 8,280, K82-K83: 8,280, LUNG_EXT: 8,280, MENING_OTH: 8,280, N00-N07: 8,280, N13_N20-N21_N35: 8,280, N17-N19: 8,280, N23: 8,280, N25: 8,280, N26-N27: 8,280, N40: 8,280, O: 8,280, P: 8,280, PANC_OTH: 8,280, Q00-Q01_Q05: 8,280, Q20-Q28: 8,280, SEPSIS: 8,280, TOTAL: 8,280, U_COV19: 3,744, V: 8,280, W00-X39_X46-X59: 8,280, X60-X64: 8,280, X66-X84: 8,280, X86-Y09: 8,280, Y16-Y34: 8,280, Y40-Y59: 8,280, Y60-Y69_Y83-Y84: 8,280, Y70-Y82: 8,280
+
+[unit] 2 distinct
+NR: 403,452, RT: 403,452
+
+[geo] 38 distinct
+AT: 22,806, BE: 22,806, BG: 22,806, CH: 22,806, CY: 22,806, CZ: 22,806, DE: 22,806, DK: 22,806, EE: 22,806, EL: 22,806, ES: 22,806, EU27_2020: 22,806, EU28: 12,222, FI: 22,806, FR: 22,806, GE: 1,764, HR: 22,806, HU: 22,806, IE: 22,806, IS: 22,806, IT: 22,806, LI: 22,806, LT: 22,806, LU: 22,806, LV: 22,806, MD: 3,528, MT: 22,806, NL: 22,806, NO: 22,806, PL: 22,806, PT: 22,806, RO: 22,806, RS: 22,806, SE: 22,806, SI: 22,806, SK: 22,806, TR: 22,806, UK: 13,986
+
+--- 4. Year coverage (TIME_PERIOD) ---
+13 years: 2011 -> 2023
+Rows per year: 2011: 62,856, 2012: 62,856, 2013: 62,856, 2014: 62,856, 2015: 62,856, 2016: 62,856, 2017: 62,856, 2018: 61,740, 2019: 59,976, 2020: 59,976, 2021: 59,976, 2022: 61,740, 2023: 63,504
+Rows with a value per year: 2011: 43,704, 2012: 43,704, 2013: 43,704, 2014: 43,704, 2015: 43,704, 2016: 43,704, 2017: 43,704, 2018: 42,910, 2019: 41,684, 2020: 41,684, 2021: 41,684, 2022: 42,910, 2023: 44,136
+
+--- 5. geo codes ---
+36 two-letter codes (countries): ['AT', 'BE', 'BG', 'CH', 'CY', 'CZ', 'DE', 'DK', 'EE', 'EL', 'ES', 'FI', 'FR', 'GE', 'HR', 'HU', 'IE', 'IS', 'IT', 'LI', 'LT', 'LU', 'LV', 'MD', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'RS', 'SE', 'SI', 'SK', 'TR', 'UK']
+2 other codes (aggregates or special): ['EU27_2020', 'EU28']
+
+--- 6. Missing values (OBS_VALUE) ---
+Empty OBS_VALUE: 245,968 of 806,904 rows (30.5%)
+Non-empty but non-numeric OBS_VALUE: 0
+Negative values: 0
+
+--- 7. Flags (OBS_FLAG) and confidentiality (CONF_STATUS) ---
+OBS_FLAG: {'<none>': 560204, 'm': 245968, 'u': 732}
+OBS_FLAG on rows with empty OBS_VALUE: {'m': 245968}
+CONF_STATUS: {'<none>': 806904}
+Flagged rows by year and flag:
+OBS_FLAG         m    u
+TIME_PERIOD            
+2011         19152  264
+2012         19152  264
+2013         19152  204
+2014         19152    0
+2015         19152    0
+2016         19152    0
+2017         19152    0
+2018         18830    0
+2019         18292    0
+2020         18292    0
+2021         18292    0
+2022         18830    0
+2023         19368    0
+
+--- 8. Duplicate keys (counted only, nothing removed) ---
+Key: ['freq', 'mortalit', 'sex', 'icd10', 'unit', 'geo', 'TIME_PERIOD']
+Fully identical rows: 0
+Rows sharing the same key: 0
+
+--- 11. 5 random full rows (seed=42) ---
+                      DATAFLOW        LAST UPDATE freq mortalit sex     icd10 unit geo TIME_PERIOD OBS_VALUE OBS_FLAG CONF_STATUS
+349097  ESTAT:HLTH_CD_APR(1.0)  17/03/26 23:00:00    A    TOTAL   F     TOTAL   NR  DE        2022     73667                     
+573925  ESTAT:HLTH_CD_APR(1.0)  17/03/26 23:00:00    A      TRT   F  C910-911   NR  EE        2016         6                     
+489001  ESTAT:HLTH_CD_APR(1.0)  17/03/26 23:00:00    A    TOTAL   T   E10-E14   NR  IS        2023        14                     
+601157  ESTAT:HLTH_CD_APR(1.0)  17/03/26 23:00:00    A      TRT   F   K35-K38   RT  HR        2022      0.09                     
+228493  ESTAT:HLTH_CD_APR(1.0)  17/03/26 23:00:00    A     PRVT   T  I70_I739   NR  SI        2019      16.5                     
+
+====================================================================================================
+hlth_cd_apr  |  TSV (classic bulk format, wide)  |  hlth_cd_apr_2026-12-11.tsv.gz
+====================================================================================================
+
+--- 2. Schema ---
+Dimensions: 67,014 rows x 14 columns
+First column (dimensions packed in one, comma-separated): 'freq,mortalit,sex,icd10,unit,geo\\TIME_PERIOD'
+Year columns (note the trailing spaces in the raw header): ['2011 ', '2012 ', '2013 ', '2014 ', '2015 ', '2016 ', '2017 ', '2018 ', '2019 ', '2020 ', '2021 ', '2022 ', '2023 ']
+
+--- 6-7. Cell contents: missing symbol and flags ---
+Cells: 871,182  ->  {'numeric': 560936, 'missing (:)': 310246}
+Single flag letters found: {'m': 245968, 'u': 732}
+Combinations (is_missing, flag): {'value|<none>': 560204, 'missing|<none>': 64278, 'missing|m': 245968, 'value|u': 732}
+Cells that do not match 'number|: + optional flags': 0
+
+--- 11. 5 random full rows (seed=42) ---
+      freq,mortalit,sex,icd10,unit,geo\TIME_PERIOD 2011  2012  2013  2014  2015  2016  2017  2018  2019  2020  2021  2022  2023 
+37765                          A,TOTAL,T,A39,NR,CH    5     1     1     4     6     2     3     6     2     3     1     1     2 
+47972                        A,TRT,F,E00-E07,NR,NO    0     3     2     3     0     3     2     2     3     5     5     2     1 
+58979                A,TRT,M,W00-X39_X46-X59,NR,IS   : m   : m   : m   : m   : m   : m   : m   : m   : m   : m   : m   : m   : m
+6016                      A,PRVT,F,N26-N27,NR,EU28   : m   : m   : m   : m   : m   : m   : m    :     :     :     :     :     : 
+9654                        A,PRVT,M,C33_C34,NR,CY  124   138   136   135   123   121   169   131   112   163   149   127   112 
+
+--- 9. Consistency TSV vs SDMX-CSV for hlth_cd_apr ---
+Observations with a value: SDMX-CSV=560,936  TSV=560,936  -> SAME
+
+====================================================================================================
+hlth_sha11_hf  |  SDMX-CSV (long format)  |  hlth_sha11_hf_2026-12-11.sdmx.csv.gz
+====================================================================================================
+
+--- 2. Schema ---
+Dimensions: 109,276 rows x 10 columns
+Columns: ['DATAFLOW', 'LAST UPDATE', 'freq', 'unit', 'icha11_hf', 'geo', 'TIME_PERIOD', 'OBS_VALUE', 'OBS_FLAG', 'CONF_STATUS']
+All columns read as text (dtype=str) on purpose: nothing is converted at this stage.
+DATAFLOW values: ['ESTAT:HLTH_SHA11_HF(1.0)']
+LAST UPDATE values (as published by Eurostat): ['04/11/26 23:00:00']
+
+--- 3. Distinct values of each dimension (code: rows) ---
+
+[freq] 1 distinct
+A: 109,276
+
+[unit] 14 distinct
+EUR_HAB: 7,984, EUR_HAB_KP10: 7,554, EUR_HAB_KP15: 7,602, MEUR_KP10: 7,759, MEUR_KP15: 7,807, MIO_EUR: 8,268, MIO_NAC: 7,831, MIO_PPS: 7,837, MNAC_KP10: 7,461, MNAC_KP15: 7,509, NAC_HAB: 7,610, PC_CHE: 8,232, PC_GDP: 8,206, PPS_HAB: 7,616
+
+[icha11_hf] 16 distinct
+HF1: 8,656, HF11: 8,620, HF121: 7,977, HF122: 6,405, HF12_13: 8,266, HF13: 6,217, HF2: 8,647, HF21: 7,700, HF22: 8,020, HF23: 7,133, HF3: 8,656, HF31: 3,420, HF32: 3,322, HF4: 3,911, HF_UNK: 3,670, TOT_HF: 8,656
+
+[geo] 44 distinct
+AT: 5,118, BA: 2,332, BE: 4,004, BG: 2,702, CH: 3,440, CY: 3,234, CZ: 2,190, DE: 5,722, DK: 2,796, EA19: 750, EA20: 740, EA21: 740, EE: 4,402, EL: 3,380, ES: 3,696, EU15: 182, EU27_2007: 114, EU27_2020: 750, EU28: 151, FI: 3,850, FR: 3,738, GE: 80, HR: 2,086, HU: 3,946, IE: 2,406, IS: 3,739, IT: 2,483, LI: 1,152, LT: 4,049, LU: 3,061, LV: 2,268, MD: 432, ME: 378, MT: 2,114, NL: 5,941, NO: 2,702, PL: 2,184, PT: 4,308, RO: 2,800, RS: 588, SE: 4,104, SI: 2,030, SK: 1,610, UK: 784
+
+--- 4. Year coverage (TIME_PERIOD) ---
+34 years: 1992 -> 2025
+Rows per year: 1992: 144, 1993: 144, 1994: 144, 1995: 336, 1996: 336, 1997: 336, 1998: 560, 1999: 560, 2000: 882, 2001: 1,050, 2002: 1,050, 2003: 1,848, 2004: 1,820, 2005: 1,848, 2006: 2,464, 2007: 2,422, 2008: 2,408, 2009: 2,620, 2010: 3,446, 2011: 4,048, 2012: 4,452, 2013: 5,400, 2014: 5,985, 2015: 6,102, 2016: 6,256, 2017: 6,236, 2018: 6,517, 2019: 6,349, 2020: 5,947, 2021: 6,403, 2022: 6,762, 2023: 6,646, 2024: 6,244, 2025: 1,511
+Rows with a value per year: 1992: 144, 1993: 144, 1994: 144, 1995: 336, 1996: 336, 1997: 336, 1998: 560, 1999: 560, 2000: 882, 2001: 1,050, 2002: 1,050, 2003: 1,848, 2004: 1,820, 2005: 1,848, 2006: 2,464, 2007: 2,422, 2008: 2,408, 2009: 2,620, 2010: 3,446, 2011: 4,048, 2012: 4,452, 2013: 5,400, 2014: 5,985, 2015: 6,102, 2016: 6,256, 2017: 6,236, 2018: 6,517, 2019: 6,349, 2020: 5,947, 2021: 6,403, 2022: 6,762, 2023: 6,646, 2024: 6,244, 2025: 1,511
+
+--- 5. geo codes ---
+37 two-letter codes (countries): ['AT', 'BA', 'BE', 'BG', 'CH', 'CY', 'CZ', 'DE', 'DK', 'EE', 'EL', 'ES', 'FI', 'FR', 'GE', 'HR', 'HU', 'IE', 'IS', 'IT', 'LI', 'LT', 'LU', 'LV', 'MD', 'ME', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'RS', 'SE', 'SI', 'SK', 'UK']
+7 other codes (aggregates or special): ['EA19', 'EA20', 'EA21', 'EU15', 'EU27_2007', 'EU27_2020', 'EU28']
+
+--- 6. Missing values (OBS_VALUE) ---
+Empty OBS_VALUE: 0 of 109,276 rows (0.0%)
+Non-empty but non-numeric OBS_VALUE: 0
+Negative values: 0
+
+--- 7. Flags (OBS_FLAG) and confidentiality (CONF_STATUS) ---
+OBS_FLAG: {'<none>': 102484, 'p': 4094, 'b': 1504, 'd': 1194}
+OBS_FLAG on rows with empty OBS_VALUE: {}
+CONF_STATUS: {'<none>': 109276}
+Flagged rows by year and flag:
+OBS_FLAG       b    d     p
+TIME_PERIOD                
+1995           0   14     0
+1996           0   14     0
+1997           0   14     0
+1998           0   14     0
+1999           0   14     0
+2000         168   14     0
+2001           0   14     0
+2002           0   14     0
+2003           0   14     0
+2004         196   14     0
+2005           0   14     0
+2006           0   14     0
+2007           0   14     0
+2008          14   14     0
+2009           0   14     0
+2010         196   56     0
+2011           0   70     0
+2012         210   84     0
+2013          16   84     0
+2014          16   84     0
+2015         126   42     0
+2016          28   42     0
+2017          42   42     0
+2018          56   42     0
+2019          28   42     0
+2020          12   42   406
+2021         382   42   560
+2022           0  112   566
+2023          14  107   458
+2024           0   93   602
+2025           0    0  1502
+
+--- 8. Duplicate keys (counted only, nothing removed) ---
+Key: ['freq', 'unit', 'icha11_hf', 'geo', 'TIME_PERIOD']
+Fully identical rows: 0
+Rows sharing the same key: 0
+
+--- 11. 5 random full rows (seed=42) ---
+                        DATAFLOW        LAST UPDATE freq          unit icha11_hf geo TIME_PERIOD OBS_VALUE OBS_FLAG CONF_STATUS
+14257   ESTAT:HLTH_SHA11_HF(1.0)  04/11/26 23:00:00    A  EUR_HAB_KP10      HF32  CY        2016     78.47                     
+18967   ESTAT:HLTH_SHA11_HF(1.0)  04/11/26 23:00:00    A  EUR_HAB_KP15       HF2  EE        2014     15.91                     
+100433  ESTAT:HLTH_SHA11_HF(1.0)  04/11/26 23:00:00    A        PC_GDP      HF32  SI        2025      0.00        p            
+27795   ESTAT:HLTH_SHA11_HF(1.0)  04/11/26 23:00:00    A     MEUR_KP10      HF22  EE        2024      5.62                     
+6527    ESTAT:HLTH_SHA11_HF(1.0)  04/11/26 23:00:00    A       EUR_HAB      HF31  RO        2016     67.02                     
+
+====================================================================================================
+hlth_sha11_hf  |  TSV (classic bulk format, wide)  |  hlth_sha11_hf_2026-12-11.tsv.gz
+====================================================================================================
+
+--- 2. Schema ---
+Dimensions: 7,343 rows x 35 columns
+First column (dimensions packed in one, comma-separated): 'freq,unit,icha11_hf,geo\\TIME_PERIOD'
+Year columns (note the trailing spaces in the raw header): ['1992 ', '1993 ', '1994 ', '1995 ', '1996 ', '1997 ', '1998 ', '1999 ', '2000 ', '2001 ', '2002 ', '2003 ', '2004 ', '2005 ', '2006 ', '2007 ', '2008 ', '2009 ', '2010 ', '2011 ', '2012 ', '2013 ', '2014 ', '2015 ', '2016 ', '2017 ', '2018 ', '2019 ', '2020 ', '2021 ', '2022 ', '2023 ', '2024 ', '2025 ']
+
+--- 6-7. Cell contents: missing symbol and flags ---
+Cells: 249,662  ->  {'missing (:)': 140386, 'numeric': 109276}
+Single flag letters found: {'d': 1194, 'b': 1504, 'p': 4094}
+Combinations (is_missing, flag): {'missing|<none>': 140386, 'value|<none>': 102484, 'value|d': 1194, 'value|b': 1504, 'value|p': 4094}
+Cells that do not match 'number|: + optional flags': 0
+
+--- 11. 5 random full rows (seed=42) ---
+     freq,unit,icha11_hf,geo\TIME_PERIOD 1992  1993  1994  1995  1996  1997  1998  1999  2000  2001  2002  2003  2004  2005  2006  2007  2008  2009     2010     2011     2012     2013     2014     2015     2016     2017     2018     2019      2020       2021      2022       2023       2024  2025 
+5563                   A,NAC_HAB,HF31,BA    :     :     :     :     :     :     :     :     :     :     :     :     :     :     :     :     :     :        :        :        :   169.91   173.27   185.78   199.74   207.12   222.17        :         :          :    323.19     365.54     405.50     : 
+5551                    A,NAC_HAB,HF3,MT    :     :     :     :     :     :     :     :     :     :     :     :     :     :     :     :     :     :        :        :        :        :   674.24   750.32   730.66   785.91   786.48   879.05   832.25 p   909.77 p   938.90   1016.30 p  1044.79 p    : 
+457                    A,EUR_HAB,HF31,NO    :     :     :     :     :     :     :     :     :     :     :     :     :     :     :     :     :     :        :        :        :        :        :        :     0.00     0.00     0.00     0.00      0.00       0.00     0.00 p         :          :     : 
+7194                    A,PPS_HAB,HF3,CZ    :     :     :     :     :     :     :     :     :     :     :     :     :     :     :     :     :     :   232.29   239.74   241.62   249.93   271.30   275.80   281.05   294.01   308.53   332.53    295.28     357.31    399.48     432.91     426.21     : 
+2722                  A,MIO_EUR,HF121,RS    :     :     :     :     :     :     :     :     :     :     :     :     :     :     :     :     :     :        :        :        :        :        :        :        :        :        :        :         :   3191.45 b  3496.05    3807.60          :     : 
+
+--- 9. Consistency TSV vs SDMX-CSV for hlth_sha11_hf ---
+Observations with a value: SDMX-CSV=109,276  TSV=109,276  -> SAME
+
+====================================================================================================
+10. FIT FOR OUR QUESTIONS (coverage of the series we plan to use; nothing is changed)
+====================================================================================================
+
+--- hlth_cd_apr: which mortalit x unit x icd10 combinations exist? ---
+mortalit  unit
+PRVT      NR      98
+          RT      98
+TOTAL     NR      98
+          RT      98
+TRT       NR      98
+          RT      98
+icd10 codes that look like a 'total of all causes': ['TOTAL']
+
+--- hlth_cd_apr: years with a value, per geo (treatable, sex=T, icd10=TOTAL, for each unit: NR=number, RT=rate) ---
+
+unit=NR: 38 geo codes
+            min   max  nunique
+geo                           
+AT         2011  2023       13
+BE         2011  2023       13
+BG         2011  2023       13
+CH         2011  2023       13
+CY         2011  2023       13
+CZ         2011  2023       13
+DE         2011  2023       13
+DK         2011  2023       13
+EE         2011  2023       13
+EL         2011  2023       13
+ES         2011  2023       13
+EU27_2020  2011  2023       13
+EU28       2011  2017        7
+FI         2011  2023       13
+FR         2011  2023       13
+GE         2023  2023        1
+HR         2011  2023       13
+HU         2011  2023       13
+IE         2011  2023       13
+IS         2011  2023       13
+IT         2011  2023       13
+LI         2011  2023       13
+LT         2011  2023       13
+LU         2011  2023       13
+LV         2011  2023       13
+MD         2022  2023        2
+MT         2011  2023       13
+NL         2011  2023       13
+NO         2011  2023       13
+PL         2011  2023       13
+PT         2011  2023       13
+RO         2011  2023       13
+RS         2011  2023       13
+SE         2011  2023       13
+SI         2011  2023       13
+SK         2011  2023       13
+TR         2011  2023       13
+UK         2011  2018        8
+
+unit=RT: 38 geo codes
+            min   max  nunique
+geo                           
+AT         2011  2023       13
+BE         2011  2023       13
+BG         2011  2023       13
+CH         2011  2023       13
+CY         2011  2023       13
+CZ         2011  2023       13
+DE         2011  2023       13
+DK         2011  2023       13
+EE         2011  2023       13
+EL         2011  2023       13
+ES         2011  2023       13
+EU27_2020  2011  2023       13
+EU28       2011  2017        7
+FI         2011  2023       13
+FR         2011  2023       13
+GE         2023  2023        1
+HR         2011  2023       13
+HU         2011  2023       13
+IE         2011  2023       13
+IS         2011  2023       13
+IT         2011  2023       13
+LI         2011  2023       13
+LT         2011  2023       13
+LU         2011  2023       13
+LV         2011  2023       13
+MD         2022  2023        2
+MT         2011  2023       13
+NL         2011  2023       13
+NO         2011  2023       13
+PL         2011  2023       13
+PT         2011  2023       13
+RO         2011  2023       13
+RS         2011  2023       13
+SE         2011  2023       13
+SI         2011  2023       13
+SK         2011  2023       13
+TR         2011  2023       13
+UK         2011  2018        8
+
+--- hlth_sha11_hf: years with a value, per geo (unit=PPS_HAB, icha11_hf=TOT_HF) ---
+38 geo codes
+            min   max  nunique
+geo                           
+AT         1995  2024       30
+BA         2013  2024        9
+BE         2003  2024       22
+BG         2011  2024       14
+CH         2010  2024       15
+CY         2010  2024       15
+CZ         2010  2024       15
+DE         1995  2024       30
+DK         2010  2024       15
+EA19       2014  2024       11
+EA20       2014  2024       11
+EA21       2014  2024       11
+EE         2003  2024       22
+EL         2009  2024       16
+ES         2003  2024       22
+EU27_2020  2014  2024       11
+FI         2000  2024       25
+FR         2006  2024       19
+HR         2013  2024       12
+HU         2006  2024       19
+IE         2011  2024       14
+IS         2003  2024       22
+IT         2012  2024       13
+LT         2006  2024       19
+LU         2011  2024       14
+LV         2013  2024       12
+ME         2022  2023        2
+MT         2014  2024       11
+NL         1998  2024       27
+NO         2003  2022       20
+PL         2013  2024       12
+PT         2000  2024       25
+RO         2011  2024       14
+RS         2021  2023        3
+SE         2001  2024       24
+SI         2014  2024       11
+SK         2012  2024       13
+UK         2013  2019        7
+
+--- Join key check: geo codes in one dataset but not in the other (all codes, before any filter) ---
+Only in hlth_cd_apr:   ['TR']
+Only in hlth_sha11_hf: ['BA', 'EA19', 'EA20', 'EA21', 'EU15', 'EU27_2007', 'ME']
+In both:               37 codes
+Years in both: ['2011', '2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023']
+
+Done. Nothing was written or modified.

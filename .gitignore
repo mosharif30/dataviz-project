@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.part
+.ipynb_checkpoints/
+.DS_Store
+
+# Raw Claude Code session files stay local: they contain software-injected context
+# (including my e-mail address). Only the cleaned Markdown exports in ai-conversations/ are committed.
+*.jsonl
